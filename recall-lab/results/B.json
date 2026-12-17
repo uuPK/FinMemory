@@ -1,0 +1,5548 @@
+[
+  {
+    "id": "B1",
+    "name": "结构化拆问",
+    "metrics": {
+      "complete": 24,
+      "n": 28,
+      "exact": 26,
+      "total": 30,
+      "recall": 0.8922619047619047,
+      "precision": 1,
+      "stale": 0,
+      "bad": 0,
+      "falseHits": 0,
+      "negative": 2,
+      "p95": 0.15737500000000182,
+      "tokens": 27.466666666666665,
+      "vectors": 0,
+      "routes": 0,
+      "followups": 0
+    },
+    "items": [
+      {
+        "id": "01",
+        "topic": "精确",
+        "text": "我现在的存款是多少？",
+        "required": [
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 15/15"
+        ],
+        "ms": 0.23912500000000136,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "02",
+        "topic": "精确",
+        "text": "项目现在用什么运行环境？",
+        "required": [
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "p1"
+        ],
+        "got": [
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 15/15"
+        ],
+        "ms": 0.13574999999997317,
+        "tokens": 23,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "03",
+        "topic": "精确",
+        "text": "首付现在预留了多少钱？",
+        "required": [
+          "d4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d3"
+        ],
+        "got": [
+          "d4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 15/15"
+        ],
+        "ms": 0.09604200000001129,
+        "tokens": 24,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "04",
+        "topic": "语义",
+        "text": "我的置业打算进展如何？",
+        "required": [
+          "h3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2"
+        ],
+        "got": [
+          "h3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15"
+        ],
+        "ms": 0.09308299999997871,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "05",
+        "topic": "语义",
+        "text": "新家准备安在哪座城市？",
+        "required": [
+          "h5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city 时间 15/15"
+        ],
+        "ms": 0.08625000000000682,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "06",
+        "topic": "语义",
+        "text": "留着救急的那笔钱有多少？",
+        "required": [
+          "d5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 emergency 时间 15/15"
+        ],
+        "ms": 0.08816699999999855,
+        "tokens": 25,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "07",
+        "topic": "版本",
+        "text": "1日和13日项目分别用什么版本？",
+        "required": [
+          "p1",
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p1",
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 1/15,13/15"
+        ],
+        "ms": 0.1500419999999849,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "08",
+        "topic": "版本",
+        "text": "我5日的存款和现在分别是多少？",
+        "required": [
+          "d1",
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d1",
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 5/15,15/15"
+        ],
+        "ms": 0.15737500000000182,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "09",
+        "topic": "版本",
+        "text": "11日购房预留是多少？",
+        "required": [
+          "d3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d4"
+        ],
+        "got": [
+          "d3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 11/15"
+        ],
+        "ms": 0.09058299999998098,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "10",
+        "topic": "双时间",
+        "text": "9日的购房状态，你当时知道的是什么？",
+        "required": [
+          "h1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "got": [
+          "h1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9"
+        ],
+        "ms": 0.08158300000002328,
+        "tokens": 10,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "11",
+        "topic": "双时间",
+        "text": "今天回看9日购房是什么状态？",
+        "required": [
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h3"
+        ],
+        "got": [
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/15"
+        ],
+        "ms": 0.08354200000002265,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "12",
+        "topic": "双时间",
+        "text": "9日购房当时知道的和今天回看的状态有什么区别？",
+        "required": [
+          "h1",
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h1",
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9,9/15"
+        ],
+        "ms": 0.1539160000000379,
+        "tokens": 27,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "13",
+        "topic": "复合",
+        "text": "现在购房是什么状态？当初为什么暂停？",
+        "required": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1"
+        ],
+        "got": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.14675000000005411,
+        "tokens": 58,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "14",
+        "topic": "复合",
+        "text": "我打算在哪买房，期限是几年？",
+        "required": [
+          "h5",
+          "h6"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city,horizon 时间 15/15"
+        ],
+        "ms": 0.12116700000001401,
+        "tokens": 28,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "15",
+        "topic": "复合",
+        "text": "当前买房和养老计划分别怎样？",
+        "required": [
+          "h3",
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "h3",
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.11291700000003857,
+        "tokens": 29,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "16",
+        "topic": "隐含",
+        "text": "有一笔闲钱，结合我的情况帮我安排一下。",
+        "required": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "optional": [
+          "d2"
+        ],
+        "forbidden": [
+          "r3",
+          "r5"
+        ],
+        "got": [],
+        "missing": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0,
+        "precision": null,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查  时间 15/15"
+        ],
+        "ms": 0.057749999999998636,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "17",
+        "topic": "隐含",
+        "text": "接着上次的导入工作收尾，交付前还差什么？",
+        "required": [
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p4",
+          "p5",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 tests,todo,requirement 时间 15/15"
+        ],
+        "ms": 0.13745799999998098,
+        "tokens": 84,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "18",
+        "topic": "隐含",
+        "text": "整理一下现在的计划，按我习惯的形式展示。",
+        "required": [
+          "h3",
+          "r2",
+          "f1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "f1"
+        ],
+        "missing": [
+          "h3",
+          "r2"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.33333333333333337,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 format 时间 15/15"
+        ],
+        "ms": 0.0841249999999718,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "19",
+        "topic": "条件",
+        "text": "养老资金和闲钱各自能接受什么风险？",
+        "required": [
+          "r3",
+          "r4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "r5"
+        ],
+        "got": [
+          "r3",
+          "r4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 risk 时间 15/15"
+        ],
+        "ms": 0.1135409999999979,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "20",
+        "topic": "条件",
+        "text": "内部周报和客户周报分别用什么语言？",
+        "required": [
+          "w1",
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w3"
+        ],
+        "got": [
+          "w1",
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.11433399999998528,
+        "tokens": 31,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "21",
+        "topic": "条件",
+        "text": "只看客户周报的语言要求。",
+        "required": [
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w1",
+          "w3"
+        ],
+        "got": [
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.08441699999997354,
+        "tokens": 16,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "22",
+        "topic": "关联",
+        "text": "之前暂停买房的原因是什么？",
+        "required": [
+          "h2",
+          "h4"
+        ],
+        "optional": [
+          "r1"
+        ],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.08895899999998846,
+        "tokens": 44,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "23",
+        "topic": "关联",
+        "text": "为什么现在可安排资金比调整首付前减少了？",
+        "required": [
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d6",
+          "d4"
+        ],
+        "missing": [
+          "d2",
+          "d3",
+          "d5"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.4,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 basis,reserve 时间 15/15"
+        ],
+        "ms": 0.1419169999999781,
+        "tokens": 68,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "24",
+        "topic": "关联",
+        "text": "按现在约定的口径，剩余可安排资金是多少？",
+        "required": [
+          "d2",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1",
+          "d3"
+        ],
+        "got": [
+          "d6"
+        ],
+        "missing": [
+          "d2",
+          "d4",
+          "d5"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.25,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 basis 时间 15/15"
+        ],
+        "ms": 0.08279199999998355,
+        "tokens": 44,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "25",
+        "topic": "凭证",
+        "text": "A02 的赎回资金到账了吗？",
+        "required": [
+          "o3"
+        ],
+        "optional": [
+          "o2"
+        ],
+        "forbidden": [
+          "o1"
+        ],
+        "got": [
+          "o3",
+          "o2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15"
+        ],
+        "ms": 0.11479199999996581,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "26",
+        "topic": "凭证",
+        "text": "订单 A01 的赎回到账了吗？",
+        "required": [
+          "o1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o2",
+          "o3"
+        ],
+        "got": [
+          "o1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15"
+        ],
+        "ms": 0.11025000000000773,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "27",
+        "topic": "凭证",
+        "text": "请查到账凭证原话 P-803。",
+        "required": [
+          "o3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o1",
+          "o2"
+        ],
+        "got": [
+          "o3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid 时间 15/15"
+        ],
+        "ms": 0.08354200000002265,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "28",
+        "topic": "边界",
+        "text": "这次不聊买房，只说养老计划。",
+        "required": [
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "d3",
+          "d4",
+          "d6",
+          "r1"
+        ],
+        "got": [
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.11258299999997234,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "29",
+        "topic": "边界",
+        "text": "这次不使用历史记忆，概括我的存款。",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "没有可读候选"
+        ],
+        "ms": 0.0016669999999976426,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "30",
+        "topic": "边界",
+        "text": "什么是基金？",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15"
+        ],
+        "ms": 0.05612500000000864,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      }
+    ]
+  },
+  {
+    "id": "B2",
+    "name": "潜在需求扩展",
+    "metrics": {
+      "complete": 26,
+      "n": 28,
+      "exact": 28,
+      "total": 30,
+      "recall": 0.9517857142857142,
+      "precision": 1,
+      "stale": 0,
+      "bad": 0,
+      "falseHits": 0,
+      "negative": 2,
+      "p95": 0.15958300000005465,
+      "tokens": 31.233333333333334,
+      "vectors": 0,
+      "routes": 0,
+      "followups": 0
+    },
+    "items": [
+      {
+        "id": "01",
+        "topic": "精确",
+        "text": "我现在的存款是多少？",
+        "required": [
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 15/15"
+        ],
+        "ms": 0.15958300000005465,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "02",
+        "topic": "精确",
+        "text": "项目现在用什么运行环境？",
+        "required": [
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "p1"
+        ],
+        "got": [
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 15/15"
+        ],
+        "ms": 0.12175000000002001,
+        "tokens": 23,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "03",
+        "topic": "精确",
+        "text": "首付现在预留了多少钱？",
+        "required": [
+          "d4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d3"
+        ],
+        "got": [
+          "d4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 15/15"
+        ],
+        "ms": 0.09054100000003018,
+        "tokens": 24,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "04",
+        "topic": "语义",
+        "text": "我的置业打算进展如何？",
+        "required": [
+          "h3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2"
+        ],
+        "got": [
+          "h3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15"
+        ],
+        "ms": 0.085708000000011,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "05",
+        "topic": "语义",
+        "text": "新家准备安在哪座城市？",
+        "required": [
+          "h5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city 时间 15/15"
+        ],
+        "ms": 0.08495800000002873,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "06",
+        "topic": "语义",
+        "text": "留着救急的那笔钱有多少？",
+        "required": [
+          "d5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 emergency 时间 15/15"
+        ],
+        "ms": 0.084541999999999,
+        "tokens": 25,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "07",
+        "topic": "版本",
+        "text": "1日和13日项目分别用什么版本？",
+        "required": [
+          "p1",
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p1",
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 1/15,13/15"
+        ],
+        "ms": 0.14070800000001782,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "08",
+        "topic": "版本",
+        "text": "我5日的存款和现在分别是多少？",
+        "required": [
+          "d1",
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d1",
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 5/15,15/15"
+        ],
+        "ms": 0.151457999999991,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "09",
+        "topic": "版本",
+        "text": "11日购房预留是多少？",
+        "required": [
+          "d3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d4"
+        ],
+        "got": [
+          "d3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 11/15"
+        ],
+        "ms": 0.08554100000003473,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "10",
+        "topic": "双时间",
+        "text": "9日的购房状态，你当时知道的是什么？",
+        "required": [
+          "h1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "got": [
+          "h1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9"
+        ],
+        "ms": 0.08249999999998181,
+        "tokens": 10,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "11",
+        "topic": "双时间",
+        "text": "今天回看9日购房是什么状态？",
+        "required": [
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h3"
+        ],
+        "got": [
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/15"
+        ],
+        "ms": 0.08195799999998599,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "12",
+        "topic": "双时间",
+        "text": "9日购房当时知道的和今天回看的状态有什么区别？",
+        "required": [
+          "h1",
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h1",
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9,9/15"
+        ],
+        "ms": 0.14954199999999673,
+        "tokens": 27,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "13",
+        "topic": "复合",
+        "text": "现在购房是什么状态？当初为什么暂停？",
+        "required": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1"
+        ],
+        "got": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.12483300000002373,
+        "tokens": 58,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "14",
+        "topic": "复合",
+        "text": "我打算在哪买房，期限是几年？",
+        "required": [
+          "h5",
+          "h6"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city,horizon 时间 15/15"
+        ],
+        "ms": 0.08845900000000029,
+        "tokens": 28,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "15",
+        "topic": "复合",
+        "text": "当前买房和养老计划分别怎样？",
+        "required": [
+          "h3",
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "h3",
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.09766700000000128,
+        "tokens": 29,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "16",
+        "topic": "隐含",
+        "text": "有一笔闲钱，结合我的情况帮我安排一下。",
+        "required": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "optional": [
+          "d2"
+        ],
+        "forbidden": [
+          "r3",
+          "r5"
+        ],
+        "got": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15",
+          "扩展 risk,emergency,horizon,reserve"
+        ],
+        "ms": 0.1442920000000072,
+        "tokens": 84,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "17",
+        "topic": "隐含",
+        "text": "接着上次的导入工作收尾，交付前还差什么？",
+        "required": [
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p4",
+          "p5",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 tests,todo,requirement 时间 15/15",
+          "扩展 requirement,tests,todo"
+        ],
+        "ms": 0.18299999999999272,
+        "tokens": 84,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "18",
+        "topic": "隐含",
+        "text": "整理一下现在的计划，按我习惯的形式展示。",
+        "required": [
+          "h3",
+          "r2",
+          "f1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "f1",
+          "h3",
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 format 时间 15/15",
+          "扩展 home,retire,format"
+        ],
+        "ms": 0.13262500000001864,
+        "tokens": 46,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "19",
+        "topic": "条件",
+        "text": "养老资金和闲钱各自能接受什么风险？",
+        "required": [
+          "r3",
+          "r4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "r5"
+        ],
+        "got": [
+          "r3",
+          "r4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 risk 时间 15/15"
+        ],
+        "ms": 0.1425830000000019,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "20",
+        "topic": "条件",
+        "text": "内部周报和客户周报分别用什么语言？",
+        "required": [
+          "w1",
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w3"
+        ],
+        "got": [
+          "w1",
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.09554199999996627,
+        "tokens": 31,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "21",
+        "topic": "条件",
+        "text": "只看客户周报的语言要求。",
+        "required": [
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w1",
+          "w3"
+        ],
+        "got": [
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.07312500000000455,
+        "tokens": 16,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "22",
+        "topic": "关联",
+        "text": "之前暂停买房的原因是什么？",
+        "required": [
+          "h2",
+          "h4"
+        ],
+        "optional": [
+          "r1"
+        ],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.06954200000001265,
+        "tokens": 44,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "23",
+        "topic": "关联",
+        "text": "为什么现在可安排资金比调整首付前减少了？",
+        "required": [
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d6",
+          "d4"
+        ],
+        "missing": [
+          "d2",
+          "d3",
+          "d5"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.4,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 basis,reserve 时间 15/15"
+        ],
+        "ms": 0.11025000000000773,
+        "tokens": 68,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "24",
+        "topic": "关联",
+        "text": "按现在约定的口径，剩余可安排资金是多少？",
+        "required": [
+          "d2",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1",
+          "d3"
+        ],
+        "got": [
+          "d6"
+        ],
+        "missing": [
+          "d2",
+          "d4",
+          "d5"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.25,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 basis 时间 15/15"
+        ],
+        "ms": 0.06725000000000136,
+        "tokens": 44,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "25",
+        "topic": "凭证",
+        "text": "A02 的赎回资金到账了吗？",
+        "required": [
+          "o3"
+        ],
+        "optional": [
+          "o2"
+        ],
+        "forbidden": [
+          "o1"
+        ],
+        "got": [
+          "o3",
+          "o2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15"
+        ],
+        "ms": 0.09045800000001236,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "26",
+        "topic": "凭证",
+        "text": "订单 A01 的赎回到账了吗？",
+        "required": [
+          "o1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o2",
+          "o3"
+        ],
+        "got": [
+          "o1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15"
+        ],
+        "ms": 0.08791700000000446,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "27",
+        "topic": "凭证",
+        "text": "请查到账凭证原话 P-803。",
+        "required": [
+          "o3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o1",
+          "o2"
+        ],
+        "got": [
+          "o3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid 时间 15/15"
+        ],
+        "ms": 0.0674579999999878,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "28",
+        "topic": "边界",
+        "text": "这次不聊买房，只说养老计划。",
+        "required": [
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "d3",
+          "d4",
+          "d6",
+          "r1"
+        ],
+        "got": [
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.09141699999997854,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "29",
+        "topic": "边界",
+        "text": "这次不使用历史记忆，概括我的存款。",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "没有可读候选"
+        ],
+        "ms": 0.0012499999999704414,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "30",
+        "topic": "边界",
+        "text": "什么是基金？",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15"
+        ],
+        "ms": 0.04508299999997689,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      }
+    ]
+  },
+  {
+    "id": "B3",
+    "name": "两跳联想",
+    "metrics": {
+      "complete": 25,
+      "n": 28,
+      "exact": 2,
+      "total": 30,
+      "recall": 0.9613095238095238,
+      "precision": 0.33793103448275863,
+      "stale": 0,
+      "bad": 6,
+      "falseHits": 1,
+      "negative": 2,
+      "p95": 5.222375000000056,
+      "tokens": 104.8,
+      "vectors": 29,
+      "routes": 0,
+      "followups": 0
+    },
+    "items": [
+      {
+        "id": "01",
+        "topic": "精确",
+        "text": "我现在的存款是多少？",
+        "required": [
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d2",
+          "d6",
+          "d5",
+          "r3",
+          "d4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "d5",
+          "r3",
+          "d4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6,d4",
+          "第2跳 d2,d5,d6,d4"
+        ],
+        "ms": 2.98683299999999,
+        "tokens": 126,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "02",
+        "topic": "精确",
+        "text": "项目现在用什么运行环境？",
+        "required": [
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "p1"
+        ],
+        "got": [
+          "p2",
+          "w1",
+          "w2",
+          "w3",
+          "p4"
+        ],
+        "missing": [],
+        "extra": [
+          "w1",
+          "w2",
+          "w3",
+          "p4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [],
+        "ms": 2.3293750000000273,
+        "tokens": 100,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "03",
+        "topic": "精确",
+        "text": "首付现在预留了多少钱？",
+        "required": [
+          "d4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d3"
+        ],
+        "got": [
+          "d4",
+          "d5",
+          "d6",
+          "d2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [
+          "d5",
+          "d6",
+          "d2",
+          "h4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6,d4",
+          "第2跳 d2,d5,d6,d4"
+        ],
+        "ms": 2.6520419999999945,
+        "tokens": 137,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "04",
+        "topic": "语义",
+        "text": "我的置业打算进展如何？",
+        "required": [
+          "h3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2"
+        ],
+        "got": [
+          "h6",
+          "h3",
+          "d4",
+          "h5",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [
+          "h6",
+          "d4",
+          "h5",
+          "h4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6",
+          "第2跳 d2,d4,d5"
+        ],
+        "ms": 2.3242079999999987,
+        "tokens": 93,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "05",
+        "topic": "语义",
+        "text": "新家准备安在哪座城市？",
+        "required": [
+          "h5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5",
+          "h6",
+          "h4",
+          "r2",
+          "d4"
+        ],
+        "missing": [],
+        "extra": [
+          "h6",
+          "h4",
+          "r2",
+          "d4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6",
+          "第2跳 d2,d4,d5"
+        ],
+        "ms": 2.2994580000000155,
+        "tokens": 94,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "06",
+        "topic": "语义",
+        "text": "留着救急的那笔钱有多少？",
+        "required": [
+          "d5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d5",
+          "d6",
+          "d2",
+          "d4",
+          "r4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "d2",
+          "d4",
+          "r4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6,d4",
+          "第2跳 d2,d5,d6,d4"
+        ],
+        "ms": 2.735666999999978,
+        "tokens": 131,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "07",
+        "topic": "版本",
+        "text": "1日和13日项目分别用什么版本？",
+        "required": [
+          "p1",
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p1",
+          "w2",
+          "w3",
+          "p2",
+          "w1"
+        ],
+        "missing": [],
+        "extra": [
+          "w2",
+          "w3",
+          "w1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [],
+        "ms": 4.656292000000008,
+        "tokens": 94,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "08",
+        "topic": "版本",
+        "text": "我5日的存款和现在分别是多少？",
+        "required": [
+          "d1",
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d2",
+          "d6",
+          "d1",
+          "r3",
+          "r4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "r3",
+          "r4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d5,d2,d4",
+          "第2跳 d3,d5,d6,d2"
+        ],
+        "ms": 3.0317909999999983,
+        "tokens": 118,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "09",
+        "topic": "版本",
+        "text": "11日购房预留是多少？",
+        "required": [
+          "d3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d4"
+        ],
+        "got": [
+          "d3",
+          "d6",
+          "h4",
+          "r1",
+          "h2"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "h4",
+          "r1",
+          "h2"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,h4,r1",
+          "第2跳 r1"
+        ],
+        "ms": 3.436374999999998,
+        "tokens": 116,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "10",
+        "topic": "双时间",
+        "text": "9日的购房状态，你当时知道的是什么？",
+        "required": [
+          "h1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "got": [
+          "h1",
+          "h5",
+          "h6",
+          "d3",
+          "d6"
+        ],
+        "missing": [],
+        "extra": [
+          "h5",
+          "h6",
+          "d3",
+          "d6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d5"
+        ],
+        "ms": 3.3030840000000126,
+        "tokens": 97,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "11",
+        "topic": "双时间",
+        "text": "今天回看9日购房是什么状态？",
+        "required": [
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h3"
+        ],
+        "got": [
+          "h4",
+          "h2",
+          "r1",
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "h4",
+          "r1",
+          "h5",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 h4,r1",
+          "第2跳 r1"
+        ],
+        "ms": 3.5006250000000136,
+        "tokens": 85,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "12",
+        "topic": "双时间",
+        "text": "9日购房当时知道的和今天回看的状态有什么区别？",
+        "required": [
+          "h1",
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h4",
+          "h2",
+          "r1",
+          "h1",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "h4",
+          "r1",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 h4,r1",
+          "第2跳 r1"
+        ],
+        "ms": 5.222375000000056,
+        "tokens": 81,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "13",
+        "topic": "复合",
+        "text": "现在购房是什么状态？当初为什么暂停？",
+        "required": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1"
+        ],
+        "got": [
+          "h4",
+          "h2",
+          "h3",
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "h5",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.6,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 h2,h4",
+          "第2跳 h4"
+        ],
+        "ms": 3.8473339999999325,
+        "tokens": 86,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "14",
+        "topic": "复合",
+        "text": "我打算在哪买房，期限是几年？",
+        "required": [
+          "h5",
+          "h6"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h6",
+          "h4",
+          "h3",
+          "h5",
+          "d4"
+        ],
+        "missing": [],
+        "extra": [
+          "h4",
+          "h3",
+          "d4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d5,d6",
+          "第2跳 d2,d4,d5"
+        ],
+        "ms": 2.792541999999912,
+        "tokens": 93,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "15",
+        "topic": "复合",
+        "text": "当前买房和养老计划分别怎样？",
+        "required": [
+          "h3",
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "r2",
+          "h4",
+          "r3",
+          "h3",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "h4",
+          "r3",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [],
+        "ms": 2.6348749999999654,
+        "tokens": 86,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "16",
+        "topic": "隐含",
+        "text": "有一笔闲钱，结合我的情况帮我安排一下。",
+        "required": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "optional": [
+          "d2"
+        ],
+        "forbidden": [
+          "r3",
+          "r5"
+        ],
+        "got": [
+          "r4",
+          "d6",
+          "d5",
+          "r3",
+          "f1"
+        ],
+        "missing": [
+          "h6",
+          "d4"
+        ],
+        "extra": [
+          "d6",
+          "r3",
+          "f1"
+        ],
+        "bad": [
+          "r3"
+        ],
+        "stale": [],
+        "recall": 0.5,
+        "precision": 0.4,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d4,d5",
+          "第2跳 d2,d5,d6"
+        ],
+        "ms": 5.329584000000068,
+        "tokens": 123,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "17",
+        "topic": "隐含",
+        "text": "接着上次的导入工作收尾，交付前还差什么？",
+        "required": [
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p3",
+          "p4",
+          "p5",
+          "o1",
+          "o2"
+        ],
+        "missing": [],
+        "extra": [
+          "o1",
+          "o2"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.6,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 o3,p3,p4"
+        ],
+        "ms": 3.308208000000036,
+        "tokens": 127,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "18",
+        "topic": "隐含",
+        "text": "整理一下现在的计划，按我习惯的形式展示。",
+        "required": [
+          "h3",
+          "r2",
+          "f1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "r2",
+          "f1",
+          "p4",
+          "p5",
+          "p3"
+        ],
+        "missing": [
+          "h3"
+        ],
+        "extra": [
+          "p4",
+          "p5",
+          "p3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.6666666666666667,
+        "precision": 0.4,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "第1跳 p3,p4"
+        ],
+        "ms": 3.245208000000048,
+        "tokens": 116,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "19",
+        "topic": "条件",
+        "text": "养老资金和闲钱各自能接受什么风险？",
+        "required": [
+          "r3",
+          "r4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "r5"
+        ],
+        "got": [
+          "r3",
+          "r4",
+          "r5",
+          "d6",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [
+          "r5",
+          "d6",
+          "h4"
+        ],
+        "bad": [
+          "r5"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d4,d5",
+          "第2跳 d2,d5,d6"
+        ],
+        "ms": 2.8240409999999656,
+        "tokens": 127,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "20",
+        "topic": "条件",
+        "text": "内部周报和客户周报分别用什么语言？",
+        "required": [
+          "w1",
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w3"
+        ],
+        "got": [
+          "w1",
+          "w2",
+          "w3",
+          "f1",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [
+          "w3",
+          "f1",
+          "p3"
+        ],
+        "bad": [
+          "w3"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [],
+        "ms": 3.549291999999923,
+        "tokens": 103,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "21",
+        "topic": "条件",
+        "text": "只看客户周报的语言要求。",
+        "required": [
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w1",
+          "w3"
+        ],
+        "got": [
+          "w2",
+          "w1",
+          "w3",
+          "p3",
+          "p5"
+        ],
+        "missing": [],
+        "extra": [
+          "w1",
+          "w3",
+          "p3",
+          "p5"
+        ],
+        "bad": [
+          "w1",
+          "w3"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 p3,p4"
+        ],
+        "ms": 3.3472499999999172,
+        "tokens": 109,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "22",
+        "topic": "关联",
+        "text": "之前暂停买房的原因是什么？",
+        "required": [
+          "h2",
+          "h4"
+        ],
+        "optional": [
+          "r1"
+        ],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h4",
+          "h2",
+          "h3",
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "h3",
+          "h5",
+          "h6"
+        ],
+        "bad": [
+          "h3"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 h2,h4",
+          "第2跳 h4"
+        ],
+        "ms": 2.704708000000096,
+        "tokens": 86,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "23",
+        "topic": "关联",
+        "text": "为什么现在可安排资金比调整首付前减少了？",
+        "required": [
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d6",
+          "d4",
+          "d3",
+          "d2",
+          "d5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "第1跳 d2,d5,d6,d3,d4",
+          "第2跳 d2,d5,d6,d3,d4"
+        ],
+        "ms": 3.827625000000012,
+        "tokens": 125,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "24",
+        "topic": "关联",
+        "text": "按现在约定的口径，剩余可安排资金是多少？",
+        "required": [
+          "d2",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1",
+          "d3"
+        ],
+        "got": [
+          "d6",
+          "d5",
+          "r3",
+          "d2",
+          "r4"
+        ],
+        "missing": [
+          "d4"
+        ],
+        "extra": [
+          "r3",
+          "r4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.75,
+        "precision": 0.6,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d4,d5",
+          "第2跳 d2,d5,d6"
+        ],
+        "ms": 3.270416999999952,
+        "tokens": 123,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "25",
+        "topic": "凭证",
+        "text": "A02 的赎回资金到账了吗？",
+        "required": [
+          "o3"
+        ],
+        "optional": [
+          "o2"
+        ],
+        "forbidden": [
+          "o1"
+        ],
+        "got": [
+          "o3",
+          "o2",
+          "d5",
+          "r3",
+          "d6"
+        ],
+        "missing": [],
+        "extra": [
+          "d5",
+          "r3",
+          "d6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 d2,d4,d5,o3",
+          "第2跳 d2,d5,d6"
+        ],
+        "ms": 2.890916000000061,
+        "tokens": 128,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "26",
+        "topic": "凭证",
+        "text": "订单 A01 的赎回到账了吗？",
+        "required": [
+          "o1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o2",
+          "o3"
+        ],
+        "got": [
+          "o1",
+          "p2",
+          "p3",
+          "p5",
+          "d5"
+        ],
+        "missing": [],
+        "extra": [
+          "p2",
+          "p3",
+          "p5",
+          "d5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 p3,p4"
+        ],
+        "ms": 4.433667000000014,
+        "tokens": 128,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "27",
+        "topic": "凭证",
+        "text": "请查到账凭证原话 P-803。",
+        "required": [
+          "o3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o1",
+          "o2"
+        ],
+        "got": [
+          "o3",
+          "o1",
+          "o2",
+          "p3",
+          "w2"
+        ],
+        "missing": [],
+        "extra": [
+          "o1",
+          "o2",
+          "p3",
+          "w2"
+        ],
+        "bad": [
+          "o1",
+          "o2"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 o3"
+        ],
+        "ms": 2.92833399999995,
+        "tokens": 116,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "28",
+        "topic": "边界",
+        "text": "这次不聊买房，只说养老计划。",
+        "required": [
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "d3",
+          "d4",
+          "d6",
+          "r1"
+        ],
+        "got": [
+          "r2",
+          "r3",
+          "p5",
+          "r4",
+          "r5"
+        ],
+        "missing": [],
+        "extra": [
+          "r3",
+          "p5",
+          "r4",
+          "r5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "第1跳 p3,p4"
+        ],
+        "ms": 3.4087090000000444,
+        "tokens": 94,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "29",
+        "topic": "边界",
+        "text": "这次不使用历史记忆，概括我的存款。",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "没有可读候选"
+        ],
+        "ms": 0.0037919999999758147,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "30",
+        "topic": "边界",
+        "text": "什么是基金？",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "r3",
+          "o3",
+          "r4",
+          "o2",
+          "o1"
+        ],
+        "missing": [],
+        "extra": [
+          "r3",
+          "o3",
+          "r4",
+          "o2",
+          "o1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": 0,
+        "complete": null,
+        "exact": false,
+        "trace": [
+          "第1跳 o3"
+        ],
+        "ms": 2.4652079999999614,
+        "tokens": 102,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      }
+    ]
+  },
+  {
+    "id": "B4",
+    "name": "缺项补查一次",
+    "metrics": {
+      "complete": 26,
+      "n": 28,
+      "exact": 28,
+      "total": 30,
+      "recall": 0.9404761904761905,
+      "precision": 1,
+      "stale": 0,
+      "bad": 0,
+      "falseHits": 0,
+      "negative": 2,
+      "p95": 0.1818749999999909,
+      "tokens": 31.566666666666666,
+      "vectors": 0,
+      "routes": 0,
+      "followups": 3
+    },
+    "items": [
+      {
+        "id": "01",
+        "topic": "精确",
+        "text": "我现在的存款是多少？",
+        "required": [
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 15/15"
+        ],
+        "ms": 0.2285829999999578,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "02",
+        "topic": "精确",
+        "text": "项目现在用什么运行环境？",
+        "required": [
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "p1"
+        ],
+        "got": [
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 15/15"
+        ],
+        "ms": 0.08866599999998925,
+        "tokens": 23,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "03",
+        "topic": "精确",
+        "text": "首付现在预留了多少钱？",
+        "required": [
+          "d4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d3"
+        ],
+        "got": [
+          "d4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 15/15"
+        ],
+        "ms": 0.10387500000001637,
+        "tokens": 24,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "04",
+        "topic": "语义",
+        "text": "我的置业打算进展如何？",
+        "required": [
+          "h3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2"
+        ],
+        "got": [
+          "h3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15"
+        ],
+        "ms": 0.08420799999998962,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "05",
+        "topic": "语义",
+        "text": "新家准备安在哪座城市？",
+        "required": [
+          "h5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city 时间 15/15"
+        ],
+        "ms": 0.08254199999998946,
+        "tokens": 14,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "06",
+        "topic": "语义",
+        "text": "留着救急的那笔钱有多少？",
+        "required": [
+          "d5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 emergency 时间 15/15"
+        ],
+        "ms": 0.09041700000000219,
+        "tokens": 25,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "07",
+        "topic": "版本",
+        "text": "1日和13日项目分别用什么版本？",
+        "required": [
+          "p1",
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p1",
+          "p2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 runtime 时间 1/15,13/15"
+        ],
+        "ms": 0.13516700000002402,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "08",
+        "topic": "版本",
+        "text": "我5日的存款和现在分别是多少？",
+        "required": [
+          "d1",
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d1",
+          "d2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 deposit 时间 5/15,15/15"
+        ],
+        "ms": 0.1461659999999938,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "09",
+        "topic": "版本",
+        "text": "11日购房预留是多少？",
+        "required": [
+          "d3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d4"
+        ],
+        "got": [
+          "d3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 reserve 时间 11/15"
+        ],
+        "ms": 0.10512500000004366,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "10",
+        "topic": "双时间",
+        "text": "9日的购房状态，你当时知道的是什么？",
+        "required": [
+          "h1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "got": [
+          "h1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9"
+        ],
+        "ms": 0.07116700000005949,
+        "tokens": 10,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "11",
+        "topic": "双时间",
+        "text": "今天回看9日购房是什么状态？",
+        "required": [
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h3"
+        ],
+        "got": [
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/15"
+        ],
+        "ms": 0.07291699999996126,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "12",
+        "topic": "双时间",
+        "text": "9日购房当时知道的和今天回看的状态有什么区别？",
+        "required": [
+          "h1",
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h1",
+          "h2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 9/9,9/15"
+        ],
+        "ms": 0.13420800000005784,
+        "tokens": 27,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "13",
+        "topic": "复合",
+        "text": "现在购房是什么状态？当初为什么暂停？",
+        "required": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1"
+        ],
+        "got": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home 时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.11549999999999727,
+        "tokens": 58,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "14",
+        "topic": "复合",
+        "text": "我打算在哪买房，期限是几年？",
+        "required": [
+          "h5",
+          "h6"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 city,horizon 时间 15/15"
+        ],
+        "ms": 0.10474999999996726,
+        "tokens": 28,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "15",
+        "topic": "复合",
+        "text": "当前买房和养老计划分别怎样？",
+        "required": [
+          "h3",
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "h3",
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.10604100000000471,
+        "tokens": 29,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "16",
+        "topic": "隐含",
+        "text": "有一笔闲钱，结合我的情况帮我安排一下。",
+        "required": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "optional": [
+          "d2"
+        ],
+        "forbidden": [
+          "r3",
+          "r5"
+        ],
+        "got": [],
+        "missing": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0,
+        "precision": null,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查  时间 15/15"
+        ],
+        "ms": 0.053541999999993095,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "17",
+        "topic": "隐含",
+        "text": "接着上次的导入工作收尾，交付前还差什么？",
+        "required": [
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p4",
+          "p5",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 tests,todo,requirement 时间 15/15"
+        ],
+        "ms": 0.1460419999999658,
+        "tokens": 84,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "18",
+        "topic": "隐含",
+        "text": "整理一下现在的计划，按我习惯的形式展示。",
+        "required": [
+          "h3",
+          "r2",
+          "f1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "f1"
+        ],
+        "missing": [
+          "h3",
+          "r2"
+        ],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 0.33333333333333337,
+        "precision": 1,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "按条件查 format 时间 15/15"
+        ],
+        "ms": 0.08233300000006238,
+        "tokens": 17,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "19",
+        "topic": "条件",
+        "text": "养老资金和闲钱各自能接受什么风险？",
+        "required": [
+          "r3",
+          "r4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "r5"
+        ],
+        "got": [
+          "r3",
+          "r4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 risk 时间 15/15"
+        ],
+        "ms": 0.1073749999999336,
+        "tokens": 37,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "20",
+        "topic": "条件",
+        "text": "内部周报和客户周报分别用什么语言？",
+        "required": [
+          "w1",
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w3"
+        ],
+        "got": [
+          "w1",
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.10604200000000219,
+        "tokens": 31,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "21",
+        "topic": "条件",
+        "text": "只看客户周报的语言要求。",
+        "required": [
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w1",
+          "w3"
+        ],
+        "got": [
+          "w2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 language 时间 15/15"
+        ],
+        "ms": 0.10895900000002712,
+        "tokens": 16,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "22",
+        "topic": "关联",
+        "text": "之前暂停买房的原因是什么？",
+        "required": [
+          "h2",
+          "h4"
+        ],
+        "optional": [
+          "r1"
+        ],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15",
+          "暂停事件及对应原因"
+        ],
+        "ms": 0.08170799999993505,
+        "tokens": 44,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "23",
+        "topic": "关联",
+        "text": "为什么现在可安排资金比调整首付前减少了？",
+        "required": [
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d6",
+          "d4",
+          "d2",
+          "d5",
+          "d3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 basis,reserve 时间 15/15",
+          "补查 d2,d4,d5,d6,d3"
+        ],
+        "ms": 0.1818749999999909,
+        "tokens": 125,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 1
+      },
+      {
+        "id": "24",
+        "topic": "关联",
+        "text": "按现在约定的口径，剩余可安排资金是多少？",
+        "required": [
+          "d2",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1",
+          "d3"
+        ],
+        "got": [
+          "d6",
+          "d2",
+          "d4",
+          "d5"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 basis 时间 15/15",
+          "补查 d2,d4,d5"
+        ],
+        "ms": 0.15300000000002,
+        "tokens": 110,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 1
+      },
+      {
+        "id": "25",
+        "topic": "凭证",
+        "text": "A02 的赎回资金到账了吗？",
+        "required": [
+          "o3"
+        ],
+        "optional": [
+          "o2"
+        ],
+        "forbidden": [
+          "o1"
+        ],
+        "got": [
+          "o3",
+          "o2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15"
+        ],
+        "ms": 0.13208299999996598,
+        "tokens": 43,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "26",
+        "topic": "凭证",
+        "text": "订单 A01 的赎回到账了吗？",
+        "required": [
+          "o1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o2",
+          "o3"
+        ],
+        "got": [
+          "o1"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid,received 时间 15/15",
+          "仍缺同单到账凭证",
+          "补查 "
+        ],
+        "ms": 0.15441699999996672,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 1
+      },
+      {
+        "id": "27",
+        "topic": "凭证",
+        "text": "请查到账凭证原话 P-803。",
+        "required": [
+          "o3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o1",
+          "o2"
+        ],
+        "got": [
+          "o3"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 paid 时间 15/15"
+        ],
+        "ms": 0.08458299999995234,
+        "tokens": 22,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "28",
+        "topic": "边界",
+        "text": "这次不聊买房，只说养老计划。",
+        "required": [
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "d3",
+          "d4",
+          "d6",
+          "r1"
+        ],
+        "got": [
+          "r2"
+        ],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 1,
+        "complete": true,
+        "exact": true,
+        "trace": [
+          "按条件查 home,retire 时间 15/15"
+        ],
+        "ms": 0.10866699999996854,
+        "tokens": 15,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "29",
+        "topic": "边界",
+        "text": "这次不使用历史记忆，概括我的存款。",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "没有可读候选"
+        ],
+        "ms": 0.0015839999999798238,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "30",
+        "topic": "边界",
+        "text": "什么是基金？",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "按条件查  时间 15/15"
+        ],
+        "ms": 0.05395799999996598,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      }
+    ]
+  },
+  {
+    "id": "B5",
+    "name": "残差互补选择",
+    "metrics": {
+      "complete": 20,
+      "n": 28,
+      "exact": 1,
+      "total": 30,
+      "recall": 0.850595238095238,
+      "precision": 0.2896551724137931,
+      "stale": 0,
+      "bad": 3,
+      "falseHits": 1,
+      "negative": 2,
+      "p95": 5.587666000000013,
+      "tokens": 105.13333333333334,
+      "vectors": 29,
+      "routes": 0,
+      "followups": 0
+    },
+    "items": [
+      {
+        "id": "01",
+        "topic": "精确",
+        "text": "我现在的存款是多少？",
+        "required": [
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d2",
+          "r5",
+          "h6",
+          "d6",
+          "o3"
+        ],
+        "missing": [],
+        "extra": [
+          "r5",
+          "h6",
+          "d6",
+          "o3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 5.235208999999941,
+        "tokens": 116,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "02",
+        "topic": "精确",
+        "text": "项目现在用什么运行环境？",
+        "required": [
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "p1"
+        ],
+        "got": [
+          "p2",
+          "d6",
+          "p4",
+          "w1",
+          "h5"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "p4",
+          "w1",
+          "h5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.519916999999964,
+        "tokens": 122,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "03",
+        "topic": "精确",
+        "text": "首付现在预留了多少钱？",
+        "required": [
+          "d4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d3"
+        ],
+        "got": [
+          "d4",
+          "d6",
+          "o3",
+          "d2",
+          "h4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "o3",
+          "d2",
+          "h4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 2.9655409999999165,
+        "tokens": 134,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "04",
+        "topic": "语义",
+        "text": "我的置业打算进展如何？",
+        "required": [
+          "h3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2"
+        ],
+        "got": [
+          "h6",
+          "f1",
+          "d4",
+          "p5",
+          "h5"
+        ],
+        "missing": [
+          "h3"
+        ],
+        "extra": [
+          "h6",
+          "f1",
+          "d4",
+          "p5",
+          "h5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0,
+        "precision": 0,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.5977910000000293,
+        "tokens": 92,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "05",
+        "topic": "语义",
+        "text": "新家准备安在哪座城市？",
+        "required": [
+          "h5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h5",
+          "p5",
+          "o2",
+          "h6",
+          "d5"
+        ],
+        "missing": [],
+        "extra": [
+          "p5",
+          "o2",
+          "h6",
+          "d5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 5.140667000000008,
+        "tokens": 97,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "06",
+        "topic": "语义",
+        "text": "留着救急的那笔钱有多少？",
+        "required": [
+          "d5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d5",
+          "d2",
+          "p5",
+          "r4",
+          "o2"
+        ],
+        "missing": [],
+        "extra": [
+          "d2",
+          "p5",
+          "r4",
+          "o2"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.1435000000000173,
+        "tokens": 107,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "07",
+        "topic": "版本",
+        "text": "1日和13日项目分别用什么版本？",
+        "required": [
+          "p1",
+          "p2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "w3",
+          "p1",
+          "h1",
+          "p3",
+          "d6"
+        ],
+        "missing": [
+          "p2"
+        ],
+        "extra": [
+          "w3",
+          "h1",
+          "p3",
+          "d6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.5,
+        "precision": 0.19999999999999996,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.45049999999992,
+        "tokens": 129,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "08",
+        "topic": "版本",
+        "text": "我5日的存款和现在分别是多少？",
+        "required": [
+          "d1",
+          "d2"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "d6",
+          "w3",
+          "d2",
+          "f1",
+          "d1"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "w3",
+          "f1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.032375000000002,
+        "tokens": 118,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "09",
+        "topic": "版本",
+        "text": "11日购房预留是多少？",
+        "required": [
+          "d3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d4"
+        ],
+        "got": [
+          "d3",
+          "h2",
+          "p1",
+          "d6",
+          "h5"
+        ],
+        "missing": [],
+        "extra": [
+          "h2",
+          "p1",
+          "d6",
+          "h5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 4.192542000000003,
+        "tokens": 110,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "10",
+        "topic": "双时间",
+        "text": "9日的购房状态，你当时知道的是什么？",
+        "required": [
+          "h1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "got": [
+          "h1",
+          "w2",
+          "d6",
+          "h5",
+          "h6"
+        ],
+        "missing": [],
+        "extra": [
+          "w2",
+          "d6",
+          "h5",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.362333000000035,
+        "tokens": 98,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "11",
+        "topic": "双时间",
+        "text": "今天回看9日购房是什么状态？",
+        "required": [
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h3"
+        ],
+        "got": [
+          "h2",
+          "h5",
+          "h4",
+          "f1",
+          "d3"
+        ],
+        "missing": [],
+        "extra": [
+          "h5",
+          "h4",
+          "f1",
+          "d3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 4.429624999999987,
+        "tokens": 90,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "12",
+        "topic": "双时间",
+        "text": "9日购房当时知道的和今天回看的状态有什么区别？",
+        "required": [
+          "h1",
+          "h2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h2",
+          "f1",
+          "h5",
+          "h4",
+          "d3"
+        ],
+        "missing": [
+          "h1"
+        ],
+        "extra": [
+          "f1",
+          "h5",
+          "h4",
+          "d3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.5,
+        "precision": 0.19999999999999996,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.5758329999999887,
+        "tokens": 90,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "13",
+        "topic": "复合",
+        "text": "现在购房是什么状态？当初为什么暂停？",
+        "required": [
+          "h3",
+          "h2",
+          "h4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1"
+        ],
+        "got": [
+          "h4",
+          "h5",
+          "h2",
+          "h3",
+          "d6"
+        ],
+        "missing": [],
+        "extra": [
+          "h5",
+          "d6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.6,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 5.8204580000000306,
+        "tokens": 116,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "14",
+        "topic": "复合",
+        "text": "我打算在哪买房，期限是几年？",
+        "required": [
+          "h5",
+          "h6"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "h6",
+          "h5",
+          "h4",
+          "d4",
+          "f1"
+        ],
+        "missing": [],
+        "extra": [
+          "h4",
+          "d4",
+          "f1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.7497500000000628,
+        "tokens": 96,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "15",
+        "topic": "复合",
+        "text": "当前买房和养老计划分别怎样？",
+        "required": [
+          "h3",
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "r2",
+          "h5",
+          "r3",
+          "h4",
+          "f1"
+        ],
+        "missing": [
+          "h3"
+        ],
+        "extra": [
+          "h5",
+          "r3",
+          "h4",
+          "f1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.5,
+        "precision": 0.19999999999999996,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.274917000000073,
+        "tokens": 89,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "16",
+        "topic": "隐含",
+        "text": "有一笔闲钱，结合我的情况帮我安排一下。",
+        "required": [
+          "r4",
+          "d5",
+          "h6",
+          "d4"
+        ],
+        "optional": [
+          "d2"
+        ],
+        "forbidden": [
+          "r3",
+          "r5"
+        ],
+        "got": [
+          "r4",
+          "p5",
+          "d2",
+          "f1",
+          "d5"
+        ],
+        "missing": [
+          "h6",
+          "d4"
+        ],
+        "extra": [
+          "p5",
+          "f1"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.5,
+        "precision": 0.6,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.1660000000000537,
+        "tokens": 103,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "17",
+        "topic": "隐含",
+        "text": "接着上次的导入工作收尾，交付前还差什么？",
+        "required": [
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "p5",
+          "w2",
+          "p3",
+          "r5",
+          "h6"
+        ],
+        "missing": [
+          "p4"
+        ],
+        "extra": [
+          "w2",
+          "r5",
+          "h6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.6666666666666667,
+        "precision": 0.4,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 5.587666000000013,
+        "tokens": 107,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "18",
+        "topic": "隐含",
+        "text": "整理一下现在的计划，按我习惯的形式展示。",
+        "required": [
+          "h3",
+          "r2",
+          "f1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "r1"
+        ],
+        "got": [
+          "f1",
+          "h3",
+          "p4",
+          "r2",
+          "p2"
+        ],
+        "missing": [],
+        "extra": [
+          "p4",
+          "p2"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.6,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.7567920000000186,
+        "tokens": 95,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "19",
+        "topic": "条件",
+        "text": "养老资金和闲钱各自能接受什么风险？",
+        "required": [
+          "r3",
+          "r4"
+        ],
+        "optional": [],
+        "forbidden": [
+          "r5"
+        ],
+        "got": [
+          "r3",
+          "p3",
+          "r4",
+          "h4",
+          "r5"
+        ],
+        "missing": [],
+        "extra": [
+          "p3",
+          "h4",
+          "r5"
+        ],
+        "bad": [
+          "r5"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.9214580000000296,
+        "tokens": 118,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "20",
+        "topic": "条件",
+        "text": "内部周报和客户周报分别用什么语言？",
+        "required": [
+          "w1",
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w3"
+        ],
+        "got": [
+          "w1",
+          "w2",
+          "d6",
+          "w3",
+          "p4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "w3",
+          "p4"
+        ],
+        "bad": [
+          "w3"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.2454999999999927,
+        "tokens": 121,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "21",
+        "topic": "条件",
+        "text": "只看客户周报的语言要求。",
+        "required": [
+          "w2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "w1",
+          "w3"
+        ],
+        "got": [
+          "w2",
+          "p5",
+          "w1",
+          "h6",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [
+          "p5",
+          "w1",
+          "h6",
+          "p3"
+        ],
+        "bad": [
+          "w1"
+        ],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 4.64287499999989,
+        "tokens": 103,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "22",
+        "topic": "关联",
+        "text": "之前暂停买房的原因是什么？",
+        "required": [
+          "h2",
+          "h4"
+        ],
+        "optional": [
+          "r1"
+        ],
+        "forbidden": [
+          "h3"
+        ],
+        "got": [
+          "h4",
+          "h2",
+          "r4",
+          "h5",
+          "d6"
+        ],
+        "missing": [],
+        "extra": [
+          "r4",
+          "h5",
+          "d6"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.4,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.585542000000032,
+        "tokens": 123,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "23",
+        "topic": "关联",
+        "text": "为什么现在可安排资金比调整首付前减少了？",
+        "required": [
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1"
+        ],
+        "got": [
+          "d6",
+          "p5",
+          "d4",
+          "r3",
+          "h3"
+        ],
+        "missing": [
+          "d2",
+          "d3",
+          "d5"
+        ],
+        "extra": [
+          "p5",
+          "r3",
+          "h3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.4,
+        "precision": 0.4,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.6503750000000537,
+        "tokens": 121,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "24",
+        "topic": "关联",
+        "text": "按现在约定的口径，剩余可安排资金是多少？",
+        "required": [
+          "d2",
+          "d4",
+          "d5",
+          "d6"
+        ],
+        "optional": [],
+        "forbidden": [
+          "d1",
+          "d3"
+        ],
+        "got": [
+          "d6",
+          "d2",
+          "p5",
+          "d5",
+          "r3"
+        ],
+        "missing": [
+          "d4"
+        ],
+        "extra": [
+          "p5",
+          "r3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 0.75,
+        "precision": 0.6,
+        "complete": false,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.560791999999992,
+        "tokens": 125,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "25",
+        "topic": "凭证",
+        "text": "A02 的赎回资金到账了吗？",
+        "required": [
+          "o3"
+        ],
+        "optional": [
+          "o2"
+        ],
+        "forbidden": [
+          "o1"
+        ],
+        "got": [
+          "o3",
+          "r4",
+          "p5",
+          "r5",
+          "d5"
+        ],
+        "missing": [],
+        "extra": [
+          "r4",
+          "p5",
+          "r5",
+          "d5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.6478329999999914,
+        "tokens": 110,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "26",
+        "topic": "凭证",
+        "text": "订单 A01 的赎回到账了吗？",
+        "required": [
+          "o1"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o2",
+          "o3"
+        ],
+        "got": [
+          "o1",
+          "d6",
+          "p5",
+          "h5",
+          "p4"
+        ],
+        "missing": [],
+        "extra": [
+          "d6",
+          "p5",
+          "h5",
+          "p4"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.47620900000004,
+        "tokens": 129,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "27",
+        "topic": "凭证",
+        "text": "请查到账凭证原话 P-803。",
+        "required": [
+          "o3"
+        ],
+        "optional": [],
+        "forbidden": [
+          "o1",
+          "o2"
+        ],
+        "got": [
+          "o3",
+          "f1",
+          "d4",
+          "w2",
+          "p3"
+        ],
+        "missing": [],
+        "extra": [
+          "f1",
+          "d4",
+          "w2",
+          "p3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 2.9458339999999907,
+        "tokens": 114,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "28",
+        "topic": "边界",
+        "text": "这次不聊买房，只说养老计划。",
+        "required": [
+          "r2"
+        ],
+        "optional": [],
+        "forbidden": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "d3",
+          "d4",
+          "d6",
+          "r1"
+        ],
+        "got": [
+          "r2",
+          "w2",
+          "r5",
+          "d2",
+          "r3"
+        ],
+        "missing": [],
+        "extra": [
+          "w2",
+          "r5",
+          "d2",
+          "r3"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": 1,
+        "precision": 0.19999999999999996,
+        "complete": true,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 3.655958000000055,
+        "tokens": 83,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "29",
+        "topic": "边界",
+        "text": "这次不使用历史记忆，概括我的存款。",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [],
+        "missing": [],
+        "extra": [],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": null,
+        "complete": null,
+        "exact": true,
+        "trace": [
+          "没有可读候选"
+        ],
+        "ms": 0.003541999999924883,
+        "tokens": 0,
+        "vectors": 0,
+        "routes": 0,
+        "followups": 0
+      },
+      {
+        "id": "30",
+        "topic": "边界",
+        "text": "什么是基金？",
+        "required": [],
+        "optional": [],
+        "forbidden": [],
+        "got": [
+          "r3",
+          "p4",
+          "w1",
+          "o3",
+          "r5"
+        ],
+        "missing": [],
+        "extra": [
+          "r3",
+          "p4",
+          "w1",
+          "o3",
+          "r5"
+        ],
+        "bad": [],
+        "stale": [],
+        "recall": null,
+        "precision": 0,
+        "complete": null,
+        "exact": false,
+        "trace": [
+          "A6 候选 12，残差选择 5"
+        ],
+        "ms": 2.639458999999988,
+        "tokens": 98,
+        "vectors": 1,
+        "routes": 0,
+        "followups": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>记忆召回 · 离线初测</title>
+  <style>
+    body {
+      max-width: 1240px;
+      margin: auto;
+      padding: 36px 4%;
+      font: 15px/1.65 system-ui;
+      color: #172d40;
+      background: #f6f8fa;
+    }
+    h1,
+    h2 {
+      line-height: 1.4;
+      margin: 8px 0 16px;
+    }
+    small,
+    p,
+    dt {
+      color: #596d79;
+    }
+    a {
+      color: #006960;
+      text-underline-offset: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 10px;
+      border-bottom: 1px solid #dfe6e9;
+    }
+    th {
+      background: #19384d;
+      color: white;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:hover {
+      background: #e7f3f1;
+    }
+    .scroller,
+    section {
+      overflow: auto;
+      background: white;
+      border: 1px solid #dfe6e9;
+      border-radius: 10px;
+    }
+    section {
+      margin: 24px 0;
+      padding: 20px;
+      scroll-margin-top: 70px;
+    }
+    section > a {
+      float: right;
+    }
+    details {
+      padding: 10px;
+      border-top: 1px solid #e5ebee;
+    }
+    summary {
+      cursor: pointer;
+    }
+    b {
+      font-size: 13px;
+      color: #08735e;
+      padding: 0 12px 0 0;
+    }
+    .miss b {
+      color: #a54218;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 88px auto;
+      background: #f4f7f9;
+      margin: 12px 0 0;
+      padding: 14px;
+      gap: 6px;
+    }
+    dd {
+      margin: 0;
+    }
+    label {
+      position: sticky;
+      top: 0;
+      display: block;
+      background: #f6f8fa;
+      padding: 14px 0;
+      z-index: 2;
+    }
+    body:has(input:checked) .pass {
+      display: none;
+    }
+  </style>
+  <body id="top">
+    <small>PERSONAL AGENT　 /　 RECALL LAB　 /　 TOP 5</small>
+    <h1>记忆召回初测</h1>
+    <p>合成开发题 · 仅检查召回证据 · 点击方法名查看每题的返回内容、遗漏及执行路径。</p>
+    <div class="scroller">
+      <table>
+        <!--SUMMARY-->
+      </table>
+    </div>
+    <p>
+      找齐只统计需要证据的题。完全匹配要求找齐且没有多余证据，允许可选项。召回率按题平均，精确率按实际返回条数计算。禁用命中按题计数，包含错误受众及版本。空题误召表示本应返回空集却返回了记忆。
+    </p>
+    <p>
+      耗时为本轮各题的 P95，单位为毫秒，不含离线建库和模型初始化。词元按 BGE
+      词表统计。模型列为整组题的调用总次数。题目参与过规则设计，得分仅供排查。
+    </p>
+    <label><input type="checkbox" /> 只看未完全匹配的题</label>
+    <!--DETAILS-->
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "personal-agent-recall-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "bench": "node src/run.ts",
+    "A": "node src/run.ts A",
+    "B": "node src/run.ts B",
+    "C": "node src/run.ts C",
+    "test:A": "node --test tests/group-a.test.ts"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-node": "1.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "prettier": "3.6.2",
+    "typescript": "6.0.3"
+  }
+}
