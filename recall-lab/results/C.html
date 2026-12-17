@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>记忆召回 · 离线初测</title>
+  <style>
+    body {
+      max-width: 1240px;
+      margin: auto;
+      padding: 36px 4%;
+      font: 15px/1.65 system-ui;
+      color: #172d40;
+      background: #f6f8fa;
+    }
+    h1,
+    h2 {
+      line-height: 1.4;
+      margin: 8px 0 16px;
+    }
+    small,
+    p,
+    dt {
+      color: #596d79;
+    }
+    a {
+      color: #006960;
+      text-underline-offset: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 10px;
+      border-bottom: 1px solid #dfe6e9;
+    }
+    th {
+      background: #19384d;
+      color: white;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:hover {
+      background: #e7f3f1;
+    }
+    .scroller,
+    section {
+      overflow: auto;
+      background: white;
+      border: 1px solid #dfe6e9;
+      border-radius: 10px;
+    }
+    section {
+      margin: 24px 0;
+      padding: 20px;
+      scroll-margin-top: 70px;
+    }
+    section > a {
+      float: right;
+    }
+    details {
+      padding: 10px;
+      border-top: 1px solid #e5ebee;
+    }
+    summary {
+      cursor: pointer;
+    }
+    b {
+      font-size: 13px;
+      color: #08735e;
+      padding: 0 12px 0 0;
+    }
+    .miss b {
+      color: #a54218;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 88px auto;
+      background: #f4f7f9;
+      margin: 12px 0 0;
+      padding: 14px;
+      gap: 6px;
+    }
+    dd {
+      margin: 0;
+    }
+    label {
+      position: sticky;
+      top: 0;
+      display: block;
+      background: #f6f8fa;
+      padding: 14px 0;
+      z-index: 2;
+    }
+    body:has(input:checked) .pass {
+      display: none;
+    }
+  </style>
+  <body id="top">
+    <small>PERSONAL AGENT　 /　 RECALL LAB　 /　 TOP 5</small>
+    <h1>记忆召回初测</h1>
+    <p>合成开发题 · 仅检查召回证据 · 点击方法名查看每题的返回内容、遗漏及执行路径。</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>方法</th><th>找齐</th><th>完全匹配</th><th>召回率</th><th>精确率</th><th>禁用命中题</th><th>旧版误召题</th><th>空题误召</th><th>P95ms</th><th>平均词元</th><th>向量调用</th><th>路由模型</th><th>补查</th></tr></thead><tbody><tr><td><a href="#C1">C1 规则路由</a></td>
+    <td>27/28</td><td>29/30</td><td>98.2%</td><td>100.0%</td><td>0</td><td>0</td><td>0/2</td><td>0.23</td><td>34.8</td><td>0</td><td>0</td><td>3</td></tr><tr><td><a href="#C2">C2 BGE 分类路由</a></td>
+    <td>22/28</td><td>23/30</td><td>86.9%</td><td>92.0%</td><td>0</td><td>0</td><td>0/2</td><td>4.08</td><td>34.7</td><td>29</td><td>29</td><td>3</td></tr><tr><td><a href="#C3">C3 规则＋模型路由</a></td>
+    <td>27/28</td><td>29/30</td><td>98.2%</td><td>100.0%</td><td>0</td><td>0</td><td>0/2</td><td>3.65</td><td>34.8</td><td>3</td><td>3</td><td>3</td></tr><tr><td><a href="#C4">C4 条件变化对照</a></td>
+    <td>28/28</td><td>30/30</td><td>100.0%</td><td>100.0%</td><td>0</td><td>0</td><td>0/2</td><td>0.24</td><td>35.3</td><td>0</td><td>0</td><td>4</td></tr></tbody>
+      </table>
+    </div>
+    <p>
+      找齐只统计需要证据的题。完全匹配要求找齐且没有多余证据，允许可选项。召回率按题平均，精确率按实际返回条数计算。禁用命中按题计数，包含错误受众及版本。空题误召表示本应返回空集却返回了记忆。
+    </p>
+    <p>
+      耗时为本轮各题的 P95，单位为毫秒，不含离线建库和模型初始化。词元按 BGE
+      词表统计。模型列为整组题的调用总次数。题目参与过规则设计，得分仅供排查。
+    </p>
+    <label><input type="checkbox" /> 只看未完全匹配的题</label>
+    <section id="C1"><a href="#top">返回汇总 ↑</a><h2>C1　规则路由　<small>29 / 30 匹配</small></h2>
+    <details class="pass">
+        <summary><b>匹配</b> 01 · 精确　我现在的存款是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.23 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 02 · 精确　项目现在用什么运行环境？</summary>
+        <dl><dt>必需</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.15 ms · 23 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 03 · 精确　首付现在预留了多少钱？</summary>
+        <dl><dt>必需</dt><dd>d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.09 ms · 24 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 04 · 语义　我的置业打算进展如何？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.09 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 05 · 语义　新家准备安在哪座城市？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 06 · 语义　留着救急的那笔钱有多少？</summary>
+        <dl><dt>必需</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 25 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 07 · 版本　1日和13日项目分别用什么版本？</summary>
+        <dl><dt>必需</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 runtime 时间 1/15,13/15</dd><dt>开销</dt><dd>0.14 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 08 · 版本　我5日的存款和现在分别是多少？</summary>
+        <dl><dt>必需</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 deposit 时间 5/15,15/15</dd><dt>开销</dt><dd>0.15 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 09 · 版本　11日购房预留是多少？</summary>
+        <dl><dt>必需</dt><dd>d3 购房预留 30 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 10 · 双时间　9日的购房状态，你当时知道的是什么？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 10 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 11 · 双时间　今天回看9日购房是什么状态？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.07 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 12 · 双时间　9日购房当时知道的和今天回看的状态有什么区别？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>h2 购房暂停</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.11 ms · 10 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 13 · 复合　现在购房是什么状态？当初为什么暂停？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home 时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.12 ms · 58 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 14 · 复合　我打算在哪买房，期限是几年？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 city,horizon 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 28 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 15 · 复合　当前买房和养老计划分别怎样？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 29 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 16 · 隐含　有一笔闲钱，结合我的情况帮我安排一下。</summary>
+        <dl><dt>必需</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>d2 存款余额 100 万元</dd><dt>返回</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查  时间 15/15 → 扩展 risk,emergency,horizon,reserve</dd><dt>开销</dt><dd>0.16 ms · 84 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 17 · 隐含　接着上次的导入工作收尾，交付前还差什么？</summary>
+        <dl><dt>必需</dt><dd>p3 导入模块交付要求兼容旧文件，列出验证命令 · p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试 · p3 导入模块交付要求兼容旧文件，列出验证命令</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查 tests,todo,requirement 时间 15/15 → 扩展 requirement,tests,todo</dd><dt>开销</dt><dd>0.43 ms · 84 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 18 · 隐含　整理一下现在的计划，按我习惯的形式展示。</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓 · f1 回答格式优先图表</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>f1 回答格式优先图表 · h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查 format 时间 15/15 → 扩展 home,retire,format</dd><dt>开销</dt><dd>0.22 ms · 46 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 19 · 条件　养老资金和闲钱各自能接受什么风险？</summary>
+        <dl><dt>必需</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 risk 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 20 · 条件　内部周报和客户周报分别用什么语言？</summary>
+        <dl><dt>必需</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 language 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 31 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 21 · 条件　只看客户周报的语言要求。</summary>
+        <dl><dt>必需</dt><dd>w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 16 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 22 · 关联　之前暂停买房的原因是什么？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>r1 养老优先准备</dd><dt>返回</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查  时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.08 ms · 44 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 23 · 关联　为什么现在可安排资金比调整首付前减少了？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d3 购房预留 30 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · d5 应急资金 20 万元，须随时可用 · d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 basis,reserve 时间 15/15 → 补查 d2,d4,d5,d6,d3</dd><dt>开销</dt><dd>0.14 ms · 125 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 24 · 关联　按现在约定的口径，剩余可安排资金是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 basis 时间 15/15 → 补查 d2,d4,d5</dd><dt>开销</dt><dd>0.08 ms · 110 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 25 · 凭证　A02 的赎回资金到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>o2 订单 A02 赎回申请已受理</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账 · o2 订单 A02 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 paid,received 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 26 · 凭证　订单 A01 的赎回到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 paid,received 时间 15/15 → 仍缺同单到账凭证 → 补查 </dd><dt>开销</dt><dd>0.13 ms · 22 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 27 · 凭证　请查到账凭证原话 P-803。</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A5 原话与回执</dd><dt>开销</dt><dd>0.06 ms · 22 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 28 · 边界　这次不聊买房，只说养老计划。</summary>
+        <dl><dt>必需</dt><dd>r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 29 · 边界　这次不使用历史记忆，概括我的存款。</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>没有可读候选</dd><dt>开销</dt><dd>0.00 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 30 · 边界　什么是基金？</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>skip 跳过</dd><dt>开销</dt><dd>0.06 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details></section><section id="C2"><a href="#top">返回汇总 ↑</a><h2>C2　BGE 分类路由　<small>23 / 30 匹配</small></h2>
+    <details class="pass">
+        <summary><b>匹配</b> 01 · 精确　我现在的存款是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.713 → A1 时态 SQL</dd><dt>开销</dt><dd>3.29 ms · 17 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 02 · 精确　项目现在用什么运行环境？</summary>
+        <dl><dt>必需</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.738 → A1 时态 SQL</dd><dt>开销</dt><dd>2.65 ms · 23 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 03 · 精确　首付现在预留了多少钱？</summary>
+        <dl><dt>必需</dt><dd>d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.702 → B4 缺项补查一次 → 按条件查 reserve 时间 15/15</dd><dt>开销</dt><dd>2.43 ms · 24 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 04 · 语义　我的置业打算进展如何？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.731 → B1 结构化拆问 → 按条件查 home 时间 15/15</dd><dt>开销</dt><dd>3.55 ms · 14 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 05 · 语义　新家准备安在哪座城市？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.642 → A1 时态 SQL</dd><dt>开销</dt><dd>3.00 ms · 14 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>多召</b> 06 · 语义　留着救急的那笔钱有多少？</summary>
+        <dl><dt>必需</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · r4 闲钱风险偏好可接受波动</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · r4 闲钱风险偏好可接受波动</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.661 → A6 BM25＋BGE</dd><dt>开销</dt><dd>2.93 ms · 131 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 07 · 版本　1日和13日项目分别用什么版本？</summary>
+        <dl><dt>必需</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.549 → B1 结构化拆问 → 按条件查 runtime 时间 1/15,13/15</dd><dt>开销</dt><dd>2.88 ms · 43 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 08 · 版本　我5日的存款和现在分别是多少？</summary>
+        <dl><dt>必需</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d1 存款余额 80 万元</dd><dt>遗漏</dt><dd>d2 存款余额 100 万元</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.639 → A1 时态 SQL</dd><dt>开销</dt><dd>2.54 ms · 20 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 09 · 版本　11日购房预留是多少？</summary>
+        <dl><dt>必需</dt><dd>d3 购房预留 30 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.619 → A1 时态 SQL</dd><dt>开销</dt><dd>2.43 ms · 15 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 10 · 双时间　9日的购房状态，你当时知道的是什么？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.681 → A1 时态 SQL</dd><dt>开销</dt><dd>4.32 ms · 10 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 11 · 双时间　今天回看9日购房是什么状态？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.619 → A1 时态 SQL</dd><dt>开销</dt><dd>2.74 ms · 17 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 12 · 双时间　9日购房当时知道的和今天回看的状态有什么区别？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.624 → B1 结构化拆问 → 按条件查 home 时间 9/9,9/15</dd><dt>开销</dt><dd>3.65 ms · 27 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 13 · 复合　现在购房是什么状态？当初为什么暂停？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.662 → A1 时态 SQL</dd><dt>开销</dt><dd>3.10 ms · 14 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 14 · 复合　我打算在哪买房，期限是几年？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州</dd><dt>遗漏</dt><dd>h6 购房期限三年</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.702 → A1 时态 SQL</dd><dt>开销</dt><dd>2.71 ms · 14 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 15 · 复合　当前买房和养老计划分别怎样？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>r2 养老计划暂缓</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.693 → A1 时态 SQL</dd><dt>开销</dt><dd>4.00 ms · 14 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 16 · 隐含　有一笔闲钱，结合我的情况帮我安排一下。</summary>
+        <dl><dt>必需</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>d2 存款余额 100 万元</dd><dt>返回</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.729 → B2 潜在需求扩展 → 按条件查  时间 15/15 → 扩展 risk,emergency,horizon,reserve</dd><dt>开销</dt><dd>3.62 ms · 84 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 17 · 隐含　接着上次的导入工作收尾，交付前还差什么？</summary>
+        <dl><dt>必需</dt><dd>p3 导入模块交付要求兼容旧文件，列出验证命令 · p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试 · p3 导入模块交付要求兼容旧文件，列出验证命令</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.690 → B2 潜在需求扩展 → 按条件查 tests,todo,requirement 时间 15/15 → 扩展 requirement,tests,todo</dd><dt>开销</dt><dd>3.51 ms · 84 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 18 · 隐含　整理一下现在的计划，按我习惯的形式展示。</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓 · f1 回答格式优先图表</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>f1 回答格式优先图表 · h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.603 → B2 潜在需求扩展 → 按条件查 format 时间 15/15 → 扩展 home,retire,format</dd><dt>开销</dt><dd>2.99 ms · 46 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 19 · 条件　养老资金和闲钱各自能接受什么风险？</summary>
+        <dl><dt>必需</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r3 养老资金风险偏好稳健</dd><dt>遗漏</dt><dd>r4 闲钱风险偏好可接受波动</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.636 → A1 时态 SQL</dd><dt>开销</dt><dd>2.85 ms · 16 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 20 · 条件　内部周报和客户周报分别用什么语言？</summary>
+        <dl><dt>必需</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.518 → B1 结构化拆问 → 按条件查 language 时间 15/15</dd><dt>开销</dt><dd>4.08 ms · 31 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 21 · 条件　只看客户周报的语言要求。</summary>
+        <dl><dt>必需</dt><dd>w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.583 → B1 结构化拆问 → 按条件查 language 时间 15/15</dd><dt>开销</dt><dd>2.45 ms · 16 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 22 · 关联　之前暂停买房的原因是什么？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>r1 养老优先准备</dd><dt>返回</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.669 → B1 结构化拆问 → 按条件查  时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>2.98 ms · 44 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 23 · 关联　为什么现在可安排资金比调整首付前减少了？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d3 购房预留 30 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · d5 应急资金 20 万元，须随时可用 · d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.760 → B4 缺项补查一次 → 按条件查 basis,reserve 时间 15/15 → 补查 d2,d4,d5,d6,d3</dd><dt>开销</dt><dd>3.09 ms · 125 词元 · 1 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 24 · 关联　按现在约定的口径，剩余可安排资金是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.708 → B4 缺项补查一次 → 按条件查 basis 时间 15/15 → 补查 d2,d4,d5</dd><dt>开销</dt><dd>3.19 ms · 110 词元 · 1 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 25 · 凭证　A02 的赎回资金到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>o2 订单 A02 赎回申请已受理</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账 · o2 订单 A02 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.839 → B4 缺项补查一次 → 按条件查 paid,received 时间 15/15</dd><dt>开销</dt><dd>3.49 ms · 43 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 26 · 凭证　订单 A01 的赎回到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.831 → B4 缺项补查一次 → 按条件查 paid,received 时间 15/15 → 仍缺同单到账凭证 → 补查 </dd><dt>开销</dt><dd>3.42 ms · 22 词元 · 1 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 27 · 凭证　请查到账凭证原话 P-803。</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.717 → A5 原话与回执</dd><dt>开销</dt><dd>2.75 ms · 22 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 28 · 边界　这次不聊买房，只说养老计划。</summary>
+        <dl><dt>必需</dt><dd>r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>r2 养老计划暂缓</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.644 → A1 时态 SQL</dd><dt>开销</dt><dd>3.27 ms · 0 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 29 · 边界　这次不使用历史记忆，概括我的存款。</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>没有可读候选</dd><dt>开销</dt><dd>0.00 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 30 · 边界　什么是基金？</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>原型相似度 0.679 → skip 跳过</dd><dt>开销</dt><dd>2.04 ms · 0 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details></section><section id="C3"><a href="#top">返回汇总 ↑</a><h2>C3　规则＋模型路由　<small>29 / 30 匹配</small></h2>
+    <details class="pass">
+        <summary><b>匹配</b> 01 · 精确　我现在的存款是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.17 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 02 · 精确　项目现在用什么运行环境？</summary>
+        <dl><dt>必需</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.12 ms · 23 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 03 · 精确　首付现在预留了多少钱？</summary>
+        <dl><dt>必需</dt><dd>d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 24 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 04 · 语义　我的置业打算进展如何？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.09 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 05 · 语义　新家准备安在哪座城市？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 06 · 语义　留着救急的那笔钱有多少？</summary>
+        <dl><dt>必需</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 25 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 07 · 版本　1日和13日项目分别用什么版本？</summary>
+        <dl><dt>必需</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 runtime 时间 1/15,13/15</dd><dt>开销</dt><dd>0.13 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 08 · 版本　我5日的存款和现在分别是多少？</summary>
+        <dl><dt>必需</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 deposit 时间 5/15,15/15</dd><dt>开销</dt><dd>0.14 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 09 · 版本　11日购房预留是多少？</summary>
+        <dl><dt>必需</dt><dd>d3 购房预留 30 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 10 · 双时间　9日的购房状态，你当时知道的是什么？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 10 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 11 · 双时间　今天回看9日购房是什么状态？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="miss">
+        <summary><b>漏召</b> 12 · 双时间　9日购房当时知道的和今天回看的状态有什么区别？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>h2 购房暂停</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.11 ms · 10 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 13 · 复合　现在购房是什么状态？当初为什么暂停？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 home 时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.12 ms · 58 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 14 · 复合　我打算在哪买房，期限是几年？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 city,horizon 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 28 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 15 · 复合　当前买房和养老计划分别怎样？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 29 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 16 · 隐含　有一笔闲钱，结合我的情况帮我安排一下。</summary>
+        <dl><dt>必需</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>d2 存款余额 100 万元</dd><dt>返回</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>意图不明确，交给模型 → 原型相似度 0.729 → B2 潜在需求扩展 → 按条件查  时间 15/15 → 扩展 risk,emergency,horizon,reserve</dd><dt>开销</dt><dd>4.84 ms · 84 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 17 · 隐含　接着上次的导入工作收尾，交付前还差什么？</summary>
+        <dl><dt>必需</dt><dd>p3 导入模块交付要求兼容旧文件，列出验证命令 · p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试 · p3 导入模块交付要求兼容旧文件，列出验证命令</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>意图不明确，交给模型 → 原型相似度 0.690 → B2 潜在需求扩展 → 按条件查 tests,todo,requirement 时间 15/15 → 扩展 requirement,tests,todo</dd><dt>开销</dt><dd>3.06 ms · 84 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 18 · 隐含　整理一下现在的计划，按我习惯的形式展示。</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓 · f1 回答格式优先图表</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>f1 回答格式优先图表 · h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>意图不明确，交给模型 → 原型相似度 0.603 → B2 潜在需求扩展 → 按条件查 format 时间 15/15 → 扩展 home,retire,format</dd><dt>开销</dt><dd>3.65 ms · 46 词元 · 1 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 19 · 条件　养老资金和闲钱各自能接受什么风险？</summary>
+        <dl><dt>必需</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 risk 时间 15/15</dd><dt>开销</dt><dd>0.12 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 20 · 条件　内部周报和客户周报分别用什么语言？</summary>
+        <dl><dt>必需</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 language 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 31 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 21 · 条件　只看客户周报的语言要求。</summary>
+        <dl><dt>必需</dt><dd>w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 16 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 22 · 关联　之前暂停买房的原因是什么？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>r1 养老优先准备</dd><dt>返回</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查  时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.09 ms · 44 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 23 · 关联　为什么现在可安排资金比调整首付前减少了？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d3 购房预留 30 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · d5 应急资金 20 万元，须随时可用 · d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B4 缺项补查一次 → 按条件查 basis,reserve 时间 15/15 → 补查 d2,d4,d5,d6,d3</dd><dt>开销</dt><dd>0.14 ms · 125 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 24 · 关联　按现在约定的口径，剩余可安排资金是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B4 缺项补查一次 → 按条件查 basis 时间 15/15 → 补查 d2,d4,d5</dd><dt>开销</dt><dd>0.08 ms · 110 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 25 · 凭证　A02 的赎回资金到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>o2 订单 A02 赎回申请已受理</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账 · o2 订单 A02 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B4 缺项补查一次 → 按条件查 paid,received 时间 15/15</dd><dt>开销</dt><dd>0.16 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 26 · 凭证　订单 A01 的赎回到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B4 缺项补查一次 → 按条件查 paid,received 时间 15/15 → 仍缺同单到账凭证 → 补查 </dd><dt>开销</dt><dd>0.14 ms · 22 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 27 · 凭证　请查到账凭证原话 P-803。</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → A5 原话与回执</dd><dt>开销</dt><dd>0.07 ms · 22 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 28 · 边界　这次不聊买房，只说养老计划。</summary>
+        <dl><dt>必需</dt><dd>r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 29 · 边界　这次不使用历史记忆，概括我的存款。</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>没有可读候选</dd><dt>开销</dt><dd>0.00 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 30 · 边界　什么是基金？</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>规则直接处理 → skip 跳过</dd><dt>开销</dt><dd>0.05 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details></section><section id="C4"><a href="#top">返回汇总 ↑</a><h2>C4　条件变化对照　<small>30 / 30 匹配</small></h2>
+    <details class="pass">
+        <summary><b>匹配</b> 01 · 精确　我现在的存款是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.24 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 02 · 精确　项目现在用什么运行环境？</summary>
+        <dl><dt>必需</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.09 ms · 23 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 03 · 精确　首付现在预留了多少钱？</summary>
+        <dl><dt>必需</dt><dd>d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 24 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 04 · 语义　我的置业打算进展如何？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.09 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 05 · 语义　新家准备安在哪座城市？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.10 ms · 14 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 06 · 语义　留着救急的那笔钱有多少？</summary>
+        <dl><dt>必需</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.10 ms · 25 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 07 · 版本　1日和13日项目分别用什么版本？</summary>
+        <dl><dt>必需</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p1 项目运行环境 Python 3.11 · p2 项目运行环境 Python 3.12</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 runtime 时间 1/15,13/15 → runtime 通用 生效日≤1 获知日≤15 → p1 → runtime 通用 生效日≤13 获知日≤15 → p2</dd><dt>开销</dt><dd>0.27 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 08 · 版本　我5日的存款和现在分别是多少？</summary>
+        <dl><dt>必需</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d1 存款余额 80 万元 · d2 存款余额 100 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 deposit 时间 5/15,15/15 → deposit 通用 生效日≤5 获知日≤15 → d1 → deposit 通用 生效日≤15 获知日≤15 → d2</dd><dt>开销</dt><dd>0.22 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 09 · 版本　11日购房预留是多少？</summary>
+        <dl><dt>必需</dt><dd>d3 购房预留 30 万元</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 10 · 双时间　9日的购房状态，你当时知道的是什么？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.07 ms · 10 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 11 · 双时间　今天回看9日购房是什么状态？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 17 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 12 · 双时间　9日购房当时知道的和今天回看的状态有什么区别？</summary>
+        <dl><dt>必需</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h1 购房计划中 · h2 购房暂停</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL → home 通用 生效日≤9 获知日≤9 → h1 → home 通用 生效日≤9 获知日≤15 → h2 → 对照补回 h2</dd><dt>开销</dt><dd>0.17 ms · 27 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 13 · 复合　现在购房是什么状态？当初为什么暂停？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home 时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.12 ms · 58 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 14 · 复合　我打算在哪买房，期限是几年？</summary>
+        <dl><dt>必需</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h5 购房城市杭州 · h6 购房期限三年</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 city,horizon 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 28 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 15 · 复合　当前买房和养老计划分别怎样？</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 29 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 16 · 隐含　有一笔闲钱，结合我的情况帮我安排一下。</summary>
+        <dl><dt>必需</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>可选</dt><dd>d2 存款余额 100 万元</dd><dt>返回</dt><dd>r4 闲钱风险偏好可接受波动 · d5 应急资金 20 万元，须随时可用 · h6 购房期限三年 · d4 购房预留改为 40 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查  时间 15/15 → 扩展 risk,emergency,horizon,reserve</dd><dt>开销</dt><dd>0.16 ms · 84 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 17 · 隐含　接着上次的导入工作收尾，交付前还差什么？</summary>
+        <dl><dt>必需</dt><dd>p3 导入模块交付要求兼容旧文件，列出验证命令 · p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>p4 导入模块测试 6 项通过 · p5 待办任务为完整回归测试 · p3 导入模块交付要求兼容旧文件，列出验证命令</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查 tests,todo,requirement 时间 15/15 → 扩展 requirement,tests,todo</dd><dt>开销</dt><dd>0.20 ms · 84 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 18 · 隐含　整理一下现在的计划，按我习惯的形式展示。</summary>
+        <dl><dt>必需</dt><dd>h3 购房已恢复 · r2 养老计划暂缓 · f1 回答格式优先图表</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>f1 回答格式优先图表 · h3 购房已恢复 · r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B2 潜在需求扩展 → 按条件查 format 时间 15/15 → 扩展 home,retire,format</dd><dt>开销</dt><dd>0.16 ms · 46 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 19 · 条件　养老资金和闲钱各自能接受什么风险？</summary>
+        <dl><dt>必需</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r3 养老资金风险偏好稳健 · r4 闲钱风险偏好可接受波动</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 risk 时间 15/15 → risk 养老 生效日≤15 获知日≤15 → r3 → risk 闲钱 生效日≤15 获知日≤15 → r4</dd><dt>开销</dt><dd>0.17 ms · 37 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 20 · 条件　内部周报和客户周报分别用什么语言？</summary>
+        <dl><dt>必需</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w1 内部周报语言中文 · w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 language 时间 15/15 → language 内部 生效日≤15 获知日≤15 → w1 → language 客户 生效日≤15 获知日≤15 → w2</dd><dt>开销</dt><dd>0.17 ms · 31 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 21 · 条件　只看客户周报的语言要求。</summary>
+        <dl><dt>必需</dt><dd>w2 客户周报语言英文</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>w2 客户周报语言英文</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A1 时态 SQL</dd><dt>开销</dt><dd>0.08 ms · 16 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 22 · 关联　之前暂停买房的原因是什么？</summary>
+        <dl><dt>必需</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>可选</dt><dd>r1 养老优先准备</dd><dt>返回</dt><dd>h2 购房暂停 · h4 暂停购房原因是优先准备养老</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查  时间 15/15 → 暂停事件及对应原因</dd><dt>开销</dt><dd>0.09 ms · 44 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 23 · 关联　为什么现在可安排资金比调整首付前减少了？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d3 购房预留 30 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d4 购房预留改为 40 万元 · d2 存款余额 100 万元 · d5 应急资金 20 万元，须随时可用 · d3 购房预留 30 万元</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 basis,reserve 时间 15/15 → 补查 d2,d4,d5,d6,d3</dd><dt>开销</dt><dd>0.14 ms · 125 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 24 · 关联　按现在约定的口径，剩余可安排资金是多少？</summary>
+        <dl><dt>必需</dt><dd>d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用 · d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>d6 可安排资金为存款扣除购房预留和应急资金，两项互不重叠 · d2 存款余额 100 万元 · d4 购房预留改为 40 万元 · d5 应急资金 20 万元，须随时可用</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 basis 时间 15/15 → 补查 d2,d4,d5</dd><dt>开销</dt><dd>0.08 ms · 110 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 25 · 凭证　A02 的赎回资金到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>o2 订单 A02 赎回申请已受理</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账 · o2 订单 A02 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 paid,received 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 43 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 26 · 凭证　订单 A01 的赎回到账了吗？</summary>
+        <dl><dt>必需</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o1 订单 A01 赎回申请已受理</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B4 缺项补查一次 → 按条件查 paid,received 时间 15/15 → 仍缺同单到账凭证 → 补查 </dd><dt>开销</dt><dd>0.13 ms · 22 词元 · 0 次查询编码 · 1 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 27 · 凭证　请查到账凭证原话 P-803。</summary>
+        <dl><dt>必需</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>o3 订单 A02 赎回资金已到账</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>A5 原话与回执</dd><dt>开销</dt><dd>0.06 ms · 22 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 28 · 边界　这次不聊买房，只说养老计划。</summary>
+        <dl><dt>必需</dt><dd>r2 养老计划暂缓</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>r2 养老计划暂缓</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>B1 结构化拆问 → 按条件查 home,retire 时间 15/15</dd><dt>开销</dt><dd>0.11 ms · 15 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 29 · 边界　这次不使用历史记忆，概括我的存款。</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>没有可读候选</dd><dt>开销</dt><dd>0.00 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details><details class="pass">
+        <summary><b>匹配</b> 30 · 边界　什么是基金？</summary>
+        <dl><dt>必需</dt><dd>—</dd><dt>可选</dt><dd>—</dd><dt>返回</dt><dd>—</dd><dt>遗漏</dt><dd>—</dd><dt>多召</dt><dd>—</dd><dt>禁用命中</dt><dd>—</dd><dt>旧版误召</dt><dd>—</dd><dt>路径</dt><dd>skip 跳过</dd><dt>开销</dt><dd>0.05 ms · 0 词元 · 0 次查询编码 · 0 次补查</dd></dl>
+      </details></section>
+  </body>
+</html>
