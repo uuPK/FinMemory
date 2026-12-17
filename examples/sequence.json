@@ -1,0 +1,60 @@
+{
+  "messages": [
+    {
+      "message_id": "m01",
+      "conversation_id": "demo-1",
+      "sent_at": "2026-01-06T15:00:00+08:00",
+      "role": "user",
+      "text": "养老每月定投5000元。"
+    },
+    {
+      "message_id": "m02",
+      "conversation_id": "demo-2",
+      "sent_at": "2026-03-27T15:00:00+08:00",
+      "role": "user",
+      "text": "养老这笔只有下个月改成三千。"
+    },
+    {
+      "message_id": "m03",
+      "conversation_id": "demo-2",
+      "sent_at": "2026-03-28T15:00:00+08:00",
+      "role": "user",
+      "text": "假如养老四月改成2000元会怎么样？"
+    },
+    {
+      "message_id": "m04",
+      "conversation_id": "demo-3",
+      "sent_at": "2026-03-29T15:00:00+08:00",
+      "role": "user",
+      "text": "养老仅四月改成4500元，不对，我说错了，是3500元。"
+    },
+    {
+      "message_id": "m05",
+      "conversation_id": "demo-3",
+      "sent_at": "2026-03-30T15:00:00+08:00",
+      "role": "user",
+      "text": "养老从六月起改成一万二千元。"
+    },
+    {
+      "message_id": "m06",
+      "conversation_id": "demo-3",
+      "sent_at": "2026-03-31T15:00:00+08:00",
+      "role": "user",
+      "text": "养老从七月起每月改成2。"
+    }
+  ],
+  "queries": [
+    {
+      "creation_id": "m01",
+      "day": "2026-04-01"
+    },
+    {
+      "creation_id": "m01",
+      "day": "2026-05-01"
+    },
+    {
+      "creation_id": "m01",
+      "day": "2026-06-01"
+    }
+  ]
+}

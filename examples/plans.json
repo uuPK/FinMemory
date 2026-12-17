@@ -1,0 +1,91 @@
+{
+  "sent_at": "2026-03-27T15:00:00+08:00",
+  "plans": [
+    {
+      "plan_id": "ret",
+      "user_id": "demo",
+      "goal": "养老",
+      "amount_fen": 500000
+    },
+    {
+      "plan_id": "edu",
+      "user_id": "demo",
+      "goal": "教育金",
+      "amount_fen": 200000
+    }
+  ],
+  "messages": [
+    {
+      "message_id": "01",
+      "user_id": "demo",
+      "role": "user",
+      "text": "养老这笔只有下个月改成三千。"
+    },
+    {
+      "message_id": "02",
+      "user_id": "demo",
+      "role": "user",
+      "text": "养老这笔从下个月起改成三千。"
+    },
+    {
+      "message_id": "03",
+      "user_id": "demo",
+      "role": "user",
+      "text": "养老这笔下个月额外加三千，只加一次。"
+    },
+    {
+      "message_id": "04",
+      "user_id": "demo",
+      "role": "user",
+      "text": "教育金从五月起每月改成 1.2 万元。"
+    },
+    {
+      "message_id": "05",
+      "user_id": "demo",
+      "role": "user",
+      "text": "从四月起，那笔每月改成三千。"
+    },
+    {
+      "message_id": "06",
+      "user_id": "demo",
+      "role": "user",
+      "text": "养老从四月起每月改为 3000 美元。"
+    },
+    {
+      "message_id": "07",
+      "user_id": "demo",
+      "role": "user",
+      "text": "假如养老每月改到三千会怎样？"
+    },
+    {
+      "message_id": "08",
+      "user_id": "demo",
+      "role": "user",
+      "text": "我朋友的养老计划下月起每月三千。"
+    },
+    {
+      "message_id": "09",
+      "user_id": "demo",
+      "role": "assistant",
+      "text": "助手说“建议把养老改为每月三千”。"
+    },
+    {
+      "message_id": "10",
+      "user_id": "demo",
+      "role": "user",
+      "text": "这次跌了 8%，我睡不好。"
+    },
+    {
+      "message_id": "11",
+      "user_id": "demo",
+      "role": "user",
+      "text": "别把养老改成三千，照旧。"
+    },
+    {
+      "message_id": "12",
+      "user_id": "demo",
+      "role": "user",
+      "text": "养老这笔四月先停一个月。"
+    }
+  ]
+}

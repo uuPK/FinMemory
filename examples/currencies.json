@@ -1,0 +1,54 @@
+{
+  "messages": [
+    {
+      "message_id": "fx1",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:00:00+08:00",
+      "role": "user",
+      "text": "养老每月定投300美元。"
+    },
+    {
+      "message_id": "fx2",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:01:00+08:00",
+      "role": "user",
+      "text": "养老从下个月起改成450美元。"
+    },
+    {
+      "message_id": "fx3",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:02:00+08:00",
+      "role": "user",
+      "text": "养老四月再加100港币。"
+    },
+    {
+      "message_id": "fx4",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:03:00+08:00",
+      "role": "user",
+      "text": "买房每月定投两万日元。"
+    },
+    {
+      "message_id": "fx5",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:04:00+08:00",
+      "role": "user",
+      "text": "应急金每月定投$500。"
+    },
+    {
+      "message_id": "fx6",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:05:00+08:00",
+      "role": "user",
+      "text": "加元",
+      "reply_to": "fx5"
+    },
+    {
+      "message_id": "fx7",
+      "conversation_id": "currencies",
+      "sent_at": "2026-03-27T15:06:00+08:00",
+      "role": "user",
+      "text": "教育金每月定投100.25欧元。"
+    }
+  ]
+}

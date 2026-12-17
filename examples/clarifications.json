@@ -1,0 +1,105 @@
+{
+  "messages": [
+    {
+      "conversation_id": "chat-a",
+      "message_id": "a1",
+      "sent_at": "2026-03-27T15:00:00+08:00",
+      "role": "user",
+      "text": "每月定投1000元沪深300ETF"
+    },
+    {
+      "conversation_id": "chat-a",
+      "message_id": "a2",
+      "sent_at": "2026-03-27T15:01:00+08:00",
+      "role": "user",
+      "text": "给孩子准备教育金",
+      "reply_to": "a1"
+    },
+    {
+      "conversation_id": "chat-b",
+      "message_id": "b1",
+      "sent_at": "2026-03-27T15:02:00+08:00",
+      "role": "user",
+      "text": "教育金改成1800元。"
+    },
+    {
+      "conversation_id": "chat-b",
+      "message_id": "b2",
+      "sent_at": "2026-03-27T15:03:00+08:00",
+      "role": "user",
+      "text": "从下个月起",
+      "reply_to": "b1"
+    },
+    {
+      "conversation_id": "chat-c",
+      "message_id": "c1",
+      "sent_at": "2026-03-27T15:04:00+08:00",
+      "role": "user",
+      "text": "暂停定投"
+    },
+    {
+      "conversation_id": "chat-c",
+      "message_id": "c2",
+      "sent_at": "2026-03-27T15:05:00+08:00",
+      "role": "user",
+      "text": "教育金那笔",
+      "reply_to": "c1"
+    },
+    {
+      "conversation_id": "chat-c",
+      "message_id": "c3",
+      "sent_at": "2026-03-27T15:06:00+08:00",
+      "role": "user",
+      "text": "只有下个月",
+      "reply_to": "c2"
+    },
+    {
+      "conversation_id": "chat-d",
+      "message_id": "d1",
+      "sent_at": "2026-03-27T15:07:00+08:00",
+      "role": "user",
+      "text": "教育金从六月起改成2。"
+    },
+    {
+      "conversation_id": "chat-d",
+      "message_id": "d2",
+      "sent_at": "2026-03-27T15:08:00+08:00",
+      "role": "user",
+      "text": "2000元",
+      "reply_to": "d1"
+    },
+    {
+      "conversation_id": "chat-e",
+      "message_id": "e1",
+      "sent_at": "2026-03-27T15:09:00+08:00",
+      "role": "user",
+      "text": "每月定投600元国债ETF"
+    },
+    {
+      "conversation_id": "chat-e",
+      "message_id": "e2",
+      "sent_at": "2026-03-27T15:10:00+08:00",
+      "role": "user",
+      "text": "算了",
+      "reply_to": "e1"
+    }
+  ],
+  "queries": [
+    {
+      "creation_id": "a2",
+      "day": "2026-03-01"
+    },
+    {
+      "creation_id": "a2",
+      "day": "2026-04-01"
+    },
+    {
+      "creation_id": "a2",
+      "day": "2026-05-01"
+    },
+    {
+      "creation_id": "a2",
+      "day": "2026-06-01"
+    }
+  ]
+}
