@@ -24,7 +24,7 @@ class Plan:
     plan_id: str
     user_id: str
     goal: str
-    amount_fen: int
+    amount_fen: int  # Legacy field name. Integer minor units of currency (JPY uses whole yen).
     currency: str = "CNY"
     frequency: str = "monthly"
 

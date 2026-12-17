@@ -4,7 +4,7 @@ from collections.abc import Sequence
 
 from .extraction import ACTION, AMOUNT, FREQUENCY, PRIOR, TIME, goal_spans, parse_money
 from .models import Candidate, Decision, Message, Plan
-from .values import amount_fen, month_start, next_month
+from .values import UNITS_PER_MAJOR, month_start, next_month
 
 NON_INSTRUCTIONS = (
     ("hypothetical", r"假[如设使]|如果|要是|比如|举例|试算|模拟|可能|考虑|打算|计划外|或许|想知道|能否|要不要|怎么样|[?？]|[吗呢么]"),
@@ -20,7 +20,7 @@ ASK = {
     "duration": "这次只调整一期，还是此后每期都调整？",
     "operation": "请确认要改到某个金额、增加金额，还是暂停。",
     "amount": "请确认准确的金额和单位。",
-    "currency": "请确认币种，是要更换币种还是另建计划？",
+    "currency": "请明确金额和币种。修改已有计划时请使用原币种，系统不自动换汇。",
     "frequency": "请确认这笔计划的投入周期。",
     "prior": "原金额与已有计划不一致，请确认要修改的计划。",
     "scope": "请一次说明一笔计划的金额、变更方式和生效期。",
@@ -106,11 +106,8 @@ def validate(message: Message, candidate: Candidate, plans: Sequence[Plan], *, u
     if plan and sum(p.plan_id == plan.plan_id for p in owned) != 1:
         return error("plan")
     if prior:
-        try:
-            old = amount_fen(prior["number"], prior["scale"] or "")
-        except ValueError:
-            return clarify("prior")
-        if not plan or plan.amount_fen != old or prior["goal"] != goal:
+        old, unit = parse_money(prior, plan.currency if plan else None)
+        if not plan or (unit and unit != plan.currency) or plan.amount_fen != old or prior["goal"] != goal:
             return clarify("prior")
 
     operation = action.lastgroup
@@ -129,7 +126,9 @@ def validate(message: Message, candidate: Candidate, plans: Sequence[Plan], *, u
 
     amount = explicit_currency = None
     if operation != "pause":
-        amount, explicit_currency = parse_money(money)
+        amount, explicit_currency = parse_money(money, plan.currency if plan else None)
+        if (explicit_currency or (plan.currency if plan else None)) not in UNITS_PER_MAJOR:
+            return clarify("currency")
         if amount is None or amount <= 0:
             return clarify("amount")
         if type(candidate.amount_fen) is not int:
@@ -139,7 +138,7 @@ def validate(message: Message, candidate: Candidate, plans: Sequence[Plan], *, u
     currency = explicit_currency or (plan.currency if plan else None)
     if not currency or currency == "conflict" or (plan and currency != plan.currency):
         return clarify("currency")
-    if currency != "CNY":
+    if currency not in UNITS_PER_MAJOR:
         return clarify("currency")
     if candidate.currency != currency or candidate.currency_source != ("message" if explicit_currency else "plan"):
         return error("currency")

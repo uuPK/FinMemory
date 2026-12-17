@@ -1,4 +1,4 @@
-"""Offline, side-effect-free financial plan intake."""
+"""Local rule baseline with opt-in model extraction and SQLite history."""
 from .extraction import extract
 from .models import Candidate, Decision, Evidence, Message, Plan
 from .validation import validate

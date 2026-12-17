@@ -3,7 +3,7 @@ import re
 from collections.abc import Sequence
 
 from .models import Candidate, Evidence, Message, Plan
-from .values import CODES, CURRENCY, MONTH, NUMBER, amount_fen, month_start, next_month
+from .values import CURRENCY, MONTH, NUMBER, amount_fen, currency_of, month_start, next_month
 
 ACTION = re.compile(
     r"(?P<pause>先停投?|暂停定投|暂停|停投)\s*(?:一个月|一期)?"
@@ -13,26 +13,24 @@ ACTION = re.compile(
 TIME = re.compile(rf"(?P<prefix>只有|仅限|仅|只在|只|从|自)?(?P<month>{MONTH})(?P<suffix>开始|起)?")
 FREQUENCY = re.compile(r"每个月|每月|按月|每周|每年|每天")
 AMOUNT = re.compile(
-    rf"\s*(?P<prefix>人民币|美元|港元|欧元|CNY|USD|HKD|EUR|¥|￥|\$)?\s*"
+    rf"\s*(?P<prefix>{CURRENCY})?\s*"
     rf"(?P<number>{NUMBER})\s*(?P<scale>万|千)?\s*(?P<suffix>{CURRENCY})?", re.I
 )
 DEFAULT_GOALS = ("养老", "教育金", "买房", "应急金")
 # A previous amount is evidence, never a second instruction.
 PRIOR = re.compile(
     rf"(?:我)?(?:之前|原来|原先)(?P<goal>[^，,。\s]{{1,16}}?)(?:每月|每个月)"
-    rf"(?:定投|投入|投)(?P<number>{NUMBER})\s*(?P<scale>万|千)?元?\s*[，,]"
+    rf"(?:定投|投入|投)(?P<old>{AMOUNT.pattern})\s*[，,]", re.I
 )
 
 
-def parse_money(match: re.Match) -> tuple[int | None, str | None]:
-    prefix, suffix = match["prefix"], match["suffix"]
+def parse_money(match: re.Match, inherited=None) -> tuple[int | None, str | None]:
+    explicit = currency_of(match["prefix"], match["suffix"])
     try:
-        amount = amount_fen(match["number"], match["scale"] or "")
+        amount = amount_fen(match["number"], match["scale"] or "", explicit or inherited)
     except ValueError:
         amount = None
-    symbols = {"¥": "CNY", "￥": "CNY", "$": "USD"}
-    codes = {symbols.get(part, CODES.get(part, part.upper())) for part in (prefix, suffix) if part}
-    return amount, ("conflict" if len(codes) > 1 else next(iter(codes), None))
+    return amount, explicit
 
 
 def goal_spans(text: str, plans: Sequence[Plan]) -> list[re.Match]:
@@ -97,7 +95,7 @@ def extract(message: Message, plans: Sequence[Plan] = ()) -> Candidate:
         money = AMOUNT.match(text, pos)
         if money:
             record("amount", money)
-            amount, currency = parse_money(money)
+            amount, currency = parse_money(money, plan.currency if plan else None)
             if currency:
                 currency_source = "message"
         if amount is None:
